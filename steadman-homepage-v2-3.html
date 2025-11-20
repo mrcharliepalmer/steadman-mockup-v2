@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steadman.ai - AI Transformation That Actually Works</title>
+    
+    <!-- Tiempos Font -->
+    <link rel="stylesheet" href="https://use.typekit.net/********.css">
+    <!-- Note: You'll need to get your own Adobe Fonts (Typekit) account and replace ******** with your kit ID -->
+    <!-- Alternative: Use a similar Google Font like Lora or Crimson Pro as fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           STEADMAN VISUAL IDENTITY - COLOR PALETTE
+           Restrained Warmth Philosophy
+           ============================================ */
+        :root {
+            /* Primary Colors */
+            --steadman-navy: #1F3A5F;        /* Deep blue - authority and expertise */
+            --canvas-grey: #F5F5F5;           /* Breathing room */
+            --charcoal: #1A1A1A;              /* Readable authority */
+            
+            /* Accent Colors */
+            --warm-clay: #E67E4D;             /* Human warmth - grounded and real */
+            --stone: #8B8073;                 /* Context and quiet spaces */
+            
+            /* Utility */
+            --white: #FFFFFF;
+            
+            /* Typography */
+            --font-serif: 'Crimson Pro', 'Tiempos Text', Georgia, serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            
+            /* Spacing */
+            --section-padding: 120px;
+            --container-max: 1200px;
+            --narrow-max: 700px;
+        }
+        
+        /* ============================================
+           RESET & BASE STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-sans);
+            color: var(--charcoal);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* ============================================
+           TYPOGRAPHY
+           ============================================ */
+        h1, h2, h3 {
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        
+        h1, h2 {
+            font-family: var(--font-serif);
+            font-weight: 600;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+        
+        h3 {
+            font-family: var(--font-sans);
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+        
+        /* ============================================
+           LAYOUT UTILITIES
+           ============================================ */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        .narrow-container {
+            max-width: var(--narrow-max);
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        .section {
+            padding: var(--section-padding) 0;
+        }
+        
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--steadman-navy);
+            padding: 20px 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--white);
+            letter-spacing: -0.01em;
+        }
+        
+        .logo .ai {
+            color: var(--warm-clay);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--warm-clay);
+        }
+        
+        .nav-cta {
+            color: var(--warm-clay) !important;
+            font-weight: 500;
+        }
+        
+        /* ============================================
+           BUTTONS
+           ============================================ */
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background: var(--warm-clay);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #D46B3A;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(230, 126, 77, 0.3);
+        }
+        
+        /* ============================================
+           SECTION 1: HERO
+           ============================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: var(--canvas-grey);
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+        
+        .hero-text {
+            flex: 1;
+        }
+        
+        .hero h1 {
+            color: var(--steadman-navy);
+            margin-bottom: 2rem;
+        }
+        
+        .hero-description {
+            font-size: 1.3rem;
+            color: var(--charcoal);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+        
+        .hero-visual {
+            flex: 1;
+            background: var(--white);
+            height: 500px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+        }
+        
+        .hero-visual svg {
+            max-width: 280px;
+            width: 100%;
+            height: auto;
+            opacity: 0.95;
+            animation: fadeInCairn 1.2s ease-out 0.3s both;
+        }
+        
+        @keyframes fadeInCairn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 0.95;
+                transform: translateY(0);
+            }
+        }
+        
+        /* ============================================
+           SECTION 2: THE PROBLEM
+           ============================================ */
+        .problem {
+            background: var(--steadman-navy);
+        }
+        
+        .problem h2 {
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .problem-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .problem-content p {
+            font-size: 1.2rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* ============================================
+           SECTION 3: THREE PILLARS
+           ============================================ */
+        .pillars {
+            background: var(--canvas-grey);
+        }
+        
+        .pillars h2 {
+            color: var(--steadman-navy);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .pillar-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .pillar-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pillar-card h3 {
+            color: var(--steadman-navy);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 1.3rem;
+        }
+        
+        .pillar-card p {
+            color: var(--charcoal);
+            line-height: 1.7;
+        }
+        
+        /* ============================================
+           SECTION 4: PROOF
+           ============================================ */
+        .proof {
+            background: var(--steadman-navy);
+        }
+        
+        .proof h2 {
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .proof-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .proof-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .proof-card h3 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+        
+        .proof-card p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .metric {
+            color: var(--warm-clay);
+            font-weight: 600;
+        }
+        
+        /* ============================================
+           SECTION 5: AUDIENCES
+           ============================================ */
+        .audiences {
+            background: var(--canvas-grey);
+        }
+        
+        .audiences h2 {
+            color: var(--steadman-navy);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .audiences-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .audience-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+        }
+        
+        .audience-card h3 {
+            color: var(--warm-clay);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+        
+        .audience-card p {
+            color: var(--charcoal);
+        }
+        
+        /* ============================================
+           SECTION 6: HOW WE'RE DIFFERENT
+           ============================================ */
+        .different {
+            background: var(--steadman-navy);
+        }
+        
+        .different h2 {
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .different-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+        
+        .different-item {
+            padding: 30px 0;
+        }
+        
+        .different-item h3 {
+            color: var(--warm-clay);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 1.2rem;
+        }
+        
+        .different-item p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        /* ============================================
+           SECTION 7: WORKING TOGETHER
+           ============================================ */
+        .working-together {
+            background: var(--canvas-grey);
+        }
+        
+        .working-together h2 {
+            color: var(--steadman-navy);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .working-intro {
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            text-align: center;
+        }
+        
+        .working-intro p {
+            font-size: 1.2rem;
+            color: var(--charcoal);
+            margin-bottom: 1.5rem;
+        }
+        
+        .engagement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 3rem;
+        }
+        
+        .engagement-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+        }
+        
+        .engagement-card h3 {
+            color: var(--steadman-navy);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 1.3rem;
+        }
+        
+        .engagement-card p {
+            color: var(--charcoal);
+        }
+        
+        .working-closing {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+            color: var(--charcoal);
+        }
+        
+        .working-cta {
+            text-align: center;
+        }
+        
+        /* ============================================
+           SECTION 8: GET STARTED
+           ============================================ */
+        .get-started {
+            background: var(--white);
+            text-align: center;
+        }
+        
+        .get-started h2 {
+            color: var(--steadman-navy);
+            margin-bottom: 1.5rem;
+        }
+        
+        .get-started p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .form-placeholder {
+            background: var(--canvas-grey);
+            padding: 60px;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+        
+        .secondary-cta {
+            margin-top: 2rem;
+        }
+        
+        .secondary-cta a {
+            color: var(--stone);
+            text-decoration: none;
+            font-size: 1rem;
+        }
+        
+        .secondary-cta a:hover {
+            color: var(--warm-clay);
+        }
+        
+        /* ============================================
+           SECTION 9: FOOTER
+           ============================================ */
+        footer {
+            background: var(--steadman-navy);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-definition {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .word {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+            letter-spacing: -0.01em;
+        }
+        
+        .pronunciation {
+            color: var(--warm-clay);
+        }
+        
+        .part-of-speech {
+            color: var(--stone);
+        }
+        
+        .definitions ol {
+            margin-left: 20px;
+        }
+        
+        .definitions li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+        
+        .label {
+            font-style: italic;
+            color: var(--stone);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-branding h3 {
+            font-family: var(--font-serif);
+            color: var(--white);
+            margin-bottom: 0;
+            letter-spacing: -0.01em;
+        }
+        
+        .footer-contact h4,
+        .footer-social h4 {
+            color: var(--warm-clay);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-contact a,
+        .footer-social a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+        }
+        
+        .footer-contact a:hover,
+        .footer-social a:hover {
+            color: var(--white);
+        }
+        
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .footer-tagline {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .footer-tagline p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-style: italic;
+        }
+        
+        .footer-legal {
+            text-align: center;
+            padding-top: 30px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        .footer-legal a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            margin: 0 15px;
+        }
+        
+        .footer-legal a:hover {
+            color: var(--white);
+        }
+        
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 968px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-content {
+                flex-direction: column;
+            }
+            
+            .hero-visual {
+                height: 350px;
+            }
+            
+            .hero-visual svg {
+                max-width: 200px;
+            }
+            
+            .different-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            :root {
+                --section-padding: 80px;
+            }
+            
+            .pillars-grid,
+            .proof-grid,
+            .audiences-grid,
+            .engagement-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container">
+            <div class="logo">Steadman<span class="ai">.ai</span></div>
+            <ul class="nav-links">
+                <li><a href="#how-we-help">How We Help</a></li>
+                <li><a href="#who-we-work-with">Who We Work With</a></li>
+                <li><a href="#get-started" class="nav-cta">Get Started</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Better work. Quicker pace. Happier teams.</h1>
+                    <p class="hero-description">AI lets your people do work that was previously impossible—deeper analysis, faster insight, more creative solutions—while automating everything else. That's not just efficiency. That's liberation.</p>
+                    <a href="#get-started" class="btn">Book a 30-minute discovery call</a>
+                </div>
+                <div class="hero-visual">
+                    <svg width="280" height="380" viewBox="0 0 280 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Top stone - smallest, tilted right -->
+                        <rect x="85" y="20" width="120" height="60" rx="12" fill="#354A5F" transform="rotate(-8 145 50)"/>
+                        
+                        <!-- Middle stone - medium, tilted left -->
+                        <rect x="60" y="120" width="160" height="70" rx="12" fill="#354A5F" transform="rotate(5 140 155)"/>
+                        
+                        <!-- Bottom stone - largest, slight tilt -->
+                        <rect x="40" y="240" width="200" height="80" rx="12" fill="#354A5F" transform="rotate(-3 140 280)"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: THE PROBLEM -->
+    <section class="problem section">
+        <div class="container">
+            <h2>Most organisations get AI backwards</h2>
+            <div class="problem-content">
+                <p>They start with tools, then wonder why adoption stays patchy. Build capabilities first. Apply them systematically. That's the shift that changes everything.</p>
+                <p>When people know how to think with AI, everything else follows naturally.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: HOW WE HELP (THREE PILLARS) -->
+    <section class="pillars section" id="how-we-help">
+        <div class="container">
+            <h2>An approach that actually works</h2>
+            
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <h3>Build Foundational Skills</h3>
+                    <p>We teach people to think with AI, not just prompt it. Through executive coaching, team training, and hands-on practice, we build competence that compounds—so six months from now, your team is solving problems you didn't even know were possible.</p>
+                </div>
+                
+                <div class="pillar-card">
+                    <h3>Transform Key Workflows</h3>
+                    <p>We codify what works, rebuilding your workflows so AI does the grunt work whilst your people focus on insight, creativity, and judgement. Custom playbooks. Digital tools. Processes that actually stick.</p>
+                </div>
+                
+                <div class="pillar-card">
+                    <h3>Create Lasting Capability</h3>
+                    <p>We embed expertise—through ongoing support, knowledge updates, and genuine partnership—so your organisation keeps improving long after we've stepped back. You don't need us forever. But whilst you do, we're actually there.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: PROOF THAT IT WORKS -->
+    <section class="proof section">
+        <div class="container">
+            <h2>Better, quicker, happier—in practice</h2>
+            
+            <div class="proof-grid">
+                <div class="proof-card">
+                    <h3>Global Management Consultancy</h3>
+                    <p>Slow adoption despite significant investment. We developed executive coaching followed by team training and workflow tools. Result: <span class="metric">40% reduction in time spent on research tasks</span>, improved quality of client deliverables, increased consultant satisfaction.</p>
+                </div>
+                
+                <div class="proof-card">
+                    <h3>Media and Entertainment Company</h3>
+                    <p>Inconsistent use of AI across creative teams. We developed customised workflows for different content types. Result: <span class="metric">30% increase in content output</span>, improved consistency and quality, reduced burnout among creative staff.</p>
+                </div>
+                
+                <div class="proof-card">
+                    <h3>Consumer Goods Manufacturer</h3>
+                    <p>Siloed approaches to AI adoption across marketing functions. We created a unified framework and shared tools. Result: Better alignment across brand, digital, and retail marketing, more consistent customer experience, faster campaign development.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: WHO THIS IS FOR -->
+    <section class="audiences section" id="who-we-work-with">
+        <div class="container">
+            <h2>Who we help</h2>
+            
+            <div class="audiences-grid">
+                <div class="audience-card">
+                    <h3>Senior Leaders</h3>
+                    <p>You've invested in AI but struggle to see real impact. We start by building your capability (credibility starts at the top), then create organisation-wide momentum with measurable ROI.</p>
+                </div>
+                
+                <div class="audience-card">
+                    <h3>Transformation Teams</h3>
+                    <p>You're driving adoption but facing patchy engagement. We provide frameworks, training, and ongoing support that create sustainable change. We've done this dozens of times—we know what works.</p>
+                </div>
+                
+                <div class="audience-card">
+                    <h3>Forward-Thinking Teams</h3>
+                    <p>You're experimenting with AI but can't scale what only works when certain people do it. We focus your energy, codifying your successes into repeatable processes the whole team can use.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: HOW WE'RE DIFFERENT -->
+    <section class="different section">
+        <div class="container">
+            <h2>Why organisations choose Steadman.ai</h2>
+            
+            <div class="different-grid">
+                <div class="different-item">
+                    <h3>Human-Centred</h3>
+                    <p>We don't automate jobs—we automate drudgery. We free your people to do the work only humans can: creativity, judgement, trust-building. Better work. Delivered quicker. By genuinely happier teams.</p>
+                </div>
+                
+                <div class="different-item">
+                    <h3>Practical Application</h3>
+                    <p>Every intervention—whether coaching, training, or workflow design—produces immediate value whilst building capability that compounds. You'll see results in weeks. Skills that strengthen for years.</p>
+                </div>
+                
+                <div class="different-item">
+                    <h3>Sustained Partnership</h3>
+                    <p>Transformation happens through consistent support, regular knowledge updates, and strategic thinking as your needs evolve. We stay—not because you're locked in, but because clients choose ongoing partnership once they see how we work.</p>
+                </div>
+                
+                <div class="different-item">
+                    <h3>Cross-Disciplinary Expertise</h3>
+                    <p>Most AI consultancies come from one world: pure tech, pure strategy, or pure operations. We bridge all three. That means we understand what executives need, what teams need, and what systems need. When everyone speaks the same language, strategy becomes reality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: WORKING TOGETHER -->
+    <section class="working-together section">
+        <div class="container">
+            <h2>A partnership that adapts to your needs</h2>
+            
+            <div class="working-intro">
+                <p>Every organisation's AI journey is different. Some clients need intensive transformation programmes. Others want a trusted advisor on retainer. Some need us to roll up our sleeves and rebuild workflows. Others need strategic thinking and curated insights.</p>
+                <p>We adapt to what you actually need—not what we want to sell.</p>
+            </div>
+            
+            <div class="engagement-grid">
+                <div class="engagement-card">
+                    <h3>Strategic Support</h3>
+                    <p>Weekly curated insights on AI developments relevant to your industry. Monthly strategy sessions on emerging challenges. Connection to peers tackling similar problems. We keep you at the cutting edge whilst you focus on running your organisation.</p>
+                </div>
+                
+                <div class="engagement-card">
+                    <h3>Practical Implementation</h3>
+                    <p>Development of playbooks for high-impact use cases. Team training and regular clinics for your advocates. Support evaluating and implementing new tools. We work alongside your teams to make transformation real.</p>
+                </div>
+                
+                <div class="engagement-card">
+                    <h3>Knowledge Development</h3>
+                    <p>Advanced training on emerging capabilities. One-to-one coaching for key leaders. Monthly thought leadership on new applications. We build your internal expertise so you become increasingly self-sufficient.</p>
+                </div>
+            </div>
+            
+            <p class="working-closing">Most partnerships evolve through all three as your needs change.</p>
+            
+            <div class="working-cta">
+                <a href="#get-started" class="btn">Book a 30-minute discovery call</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: GET STARTED -->
+    <section class="get-started section" id="get-started">
+        <div class="narrow-container">
+            <h2>Let's talk</h2>
+            <p>Book 30 minutes. We'll discuss your challenges and what's possible. You'll know quickly if this is right—and so will we.</p>
+            
+            <div class="form-placeholder">
+                <p>[Calendar booking system will be embedded here]</p>
+            </div>
+            
+            <a href="#get-started" class="btn">Book 30 minutes</a>
+            
+            <div class="secondary-cta">
+                <p><a href="#thinking">Want to explore our thinking first?</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 9: FOOTER -->
+    <footer>
+        <div class="container">
+            <!-- Dictionary Definition -->
+            <div class="footer-definition">
+                <div class="word">
+                    steadman <span class="pronunciation">| ˈsted-mən |</span> <span class="part-of-speech">noun</span>
+                </div>
+                <div class="definitions">
+                    <ol>
+                        <li><span class="label">(historical)</span> One who manages or tends a homestead; a steward of place and productivity</li>
+                        <li>A capable partner who helps you tend what matters most—your ability to create, think, and deliver</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <!-- Main Footer Content -->
+            <div class="footer-content">
+                <div class="footer-branding">
+                    <h3>Steadman<span style="color: var(--warm-clay);">.ai</span></h3>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><a href="/cdn-cgi/l/email-protection#5038353c3c3f1023243531343d313e7e3139"><span class="__cf_email__" data-cfemail="98f0fdf4f4f7d8ebecfdf9fcf5f9f6b6f9f1">[email&#160;protected]</span></a></p>
+                </div>
+                
+                <div class="footer-social">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-legal">
+  
